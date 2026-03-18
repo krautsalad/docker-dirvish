@@ -16,10 +16,10 @@ COPY dirvish/master.conf /etc/dirvish/master.conf
 COPY docker/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 
 RUN apk update && \
-    apk add --no-cache busybox-suid findutils perl perl-utils openssh-client rsync tzdata && \
+    apk add --no-cache busybox-suid findutils openssh-client perl perl-utils perl-time-parsedate rsync tzdata && \
     apk add --no-cache --virtual .build-deps expect make && \
     cpan install CPAN && \
-    cpan install Getopt::Long POSIX Time::ParseDate Time::Period && \
+    cpan install Time::Period && \
     /tmp/installer.sh && \
     apk del .build-deps && \
     rm -rf /root/.cache /tmp/* /var/cache/apk/* /var/tmp/*
