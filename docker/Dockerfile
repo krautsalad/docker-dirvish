@@ -1,10 +1,12 @@
 FROM alpine AS build
 
+ARG DIRVISH_GIT_REF
 ARG DIRVISH_VERSION
 
-RUN wget --no-check-certificate -q https://dirvish.org/dirvish-${DIRVISH_VERSION}.tgz && \
+RUN DIRVISH_DIR="dirvish_$(echo "${DIRVISH_VERSION}" | tr '.' '_')" && \
+    wget -q "https://github.com/dirvish/dirvish/archive/${DIRVISH_GIT_REF}.tar.gz" -O dirvish.tar.gz && \
     mkdir -p /dirvish && \
-    tar -xzf dirvish-${DIRVISH_VERSION}.tgz --strip-components=1 -C /dirvish
+    tar -xzf dirvish.tar.gz --strip-components=2 -C /dirvish "dirvish-${DIRVISH_GIT_REF}/${DIRVISH_DIR}"
 
 FROM alpine
 

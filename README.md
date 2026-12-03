@@ -2,7 +2,7 @@
 
 Cron-Managed Dirvish Disk Backup.
 
-**docker-dirvish** is an Alpine-based Docker container that periodically runs the [dirvish program](https://dirvish.org/) using cron. It provides a convenient way to automate disk backups with Dirvish.
+**docker-dirvish** is an Alpine-based Docker container that periodically runs the [dirvish program](https://github.com/dirvish/dirvish) using cron. It provides a convenient way to automate disk backups with Dirvish.
 
 ## Configuration
 
